@@ -174,6 +174,20 @@ func TestJustfileMatch(t *testing.T) {
 	assert.True(t, makefile == lexers.Match("Makefile"))
 }
 
+func TestBlankLinesAreLinear(t *testing.T) {
+	source := strings.Repeat("\n", 20000)
+	for _, name := range []string{"Arduino", "C", "C++", "HolyC", "Java", "Metal", "Objective-C"} {
+		t.Run(name, func(t *testing.T) {
+			it, err := lexers.Get(name).Tokenise(source)
+			assert.NoError(t, err)
+			start := time.Now()
+			for range it {
+			}
+			assert.True(t, time.Since(start) < 5*time.Second, "took %s", time.Since(start))
+		})
+	}
+}
+
 func TestAliases(t *testing.T) {
 	t.Run("UseNameIfNoAliases", func(t *testing.T) {
 		expected := lexers.GlobalLexerRegistry.Aliases(false)

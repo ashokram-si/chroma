@@ -601,11 +601,11 @@ var embeddedLexers = []struct {
 		Analyse: &chroma.AnalyseConfig{
 			Regexes: []chroma.RegexConfig{
 				{
-					Pattern: "(?m)^\\s*#include <",
+					Pattern: "(?m)^[^\\S\\n]*#include <",
 					Score:   0.1,
 				},
 				{
-					Pattern: "(?m)^\\s*#ifn?def ",
+					Pattern: "(?m)^[^\\S\\n]*#ifn?def ",
 					Score:   0.1,
 				},
 			},

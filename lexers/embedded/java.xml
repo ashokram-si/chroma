@@ -8,7 +8,7 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="(^\s*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b">
+      <rule pattern="(^[^\S\n]*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b">
         <bygroups>
           <token type="TextWhitespace" />
           <usingself state="root" />
@@ -103,14 +103,14 @@
           <token type="NameAttribute" />
         </bygroups>
       </rule>
-      <rule pattern="^(\s*)(default)(:)">
+      <rule pattern="^([^\S\n]*)(default)(:)">
         <bygroups>
           <token type="TextWhitespace" />
           <token type="Keyword" />
           <token type="Punctuation" />
         </bygroups>
       </rule>
-      <rule pattern="^(\s*)((?!\d)[\w$]+)(:)">
+      <rule pattern="^([^\S\n]*)((?!\d)[\w$]+)(:)">
         <bygroups>
           <token type="TextWhitespace" />
           <token type="NameLabel" />

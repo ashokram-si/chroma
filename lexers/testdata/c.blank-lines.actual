@@ -1,0 +1,21 @@
+int before; 
+   
+  #define INDENTED 1
+
+
+
+#include <stdio.h>
+	
+	#if 0
+not code
+
+  #endif
+
+/* note */ #define AFTER_COMMENT
+
+
+int main(void) {
+
+    return INDENTED;  
+
+}

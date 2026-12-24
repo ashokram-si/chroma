@@ -53,15 +53,15 @@
       </rule>
     </state>
     <state name="if0">
-      <rule pattern="^\s*#if.*?(?&lt;!\\)\n">
+      <rule pattern="^[^\S\n]*#if.*?(?&lt;!\\)\n">
         <token type="CommentPreproc"/>
         <push/>
       </rule>
-      <rule pattern="^\s*#el(?:se|if).*\n">
+      <rule pattern="^[^\S\n]*#el(?:se|if).*\n">
         <token type="CommentPreproc"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="^\s*#endif.*?(?&lt;!\\)\n">
+      <rule pattern="^[^\S\n]*#endif.*?(?&lt;!\\)\n">
         <token type="CommentPreproc"/>
         <pop depth="1"/>
       </rule>
@@ -370,14 +370,14 @@
         <token type="CommentPreproc"/>
         <push state="macro"/>
       </rule>
-      <rule pattern="^(\s*(?:/[*].*?[*]/\s*)?)(#if\s+0)">
+      <rule pattern="^([^\S\n]*(?:/[*].*?[*]/\s*)?)(#if\s+0)">
         <bygroups>
           <usingself state="root"/>
           <token type="CommentPreproc"/>
         </bygroups>
         <push state="if0"/>
       </rule>
-      <rule pattern="^(\s*(?:/[*].*?[*]/\s*)?)(#)">
+      <rule pattern="^([^\S\n]*(?:/[*].*?[*]/\s*)?)(#)">
         <bygroups>
           <usingself state="root"/>
           <token type="CommentPreproc"/>
@@ -387,7 +387,7 @@
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
-      <rule pattern="\s+">
+      <rule pattern="[^\S\n]+">
         <token type="Text"/>
       </rule>
       <rule pattern="\\\n">
