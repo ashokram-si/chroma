@@ -110,9 +110,9 @@
           <token type="Punctuation" />
         </bygroups>
       </rule>
-      <rule pattern="^([^\S\n]*)((?!\d)[\w$]+)(:)">
+      <!-- Labels start a line, unless it continues a ternary or a list. -->
+      <rule pattern="(?&lt;=^[^\S\n]*)(?&lt;![?,]\s*)((?!\d)[\w$]+)(:)(?!:)">
         <bygroups>
-          <token type="TextWhitespace" />
           <token type="NameLabel" />
           <token type="Punctuation" />
         </bygroups>

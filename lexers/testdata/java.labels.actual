@@ -1,0 +1,24 @@
+class Labels {
+    void run(int[] rows) {
+
+        outer:
+        for (int row : rows) {
+            inner:
+            while (true) {
+                switch (row) {
+
+                    case 1:
+                        break inner;
+
+                    default:
+                        continue outer;
+                }
+            }
+        }
+        int sign = rows.length > 1 ?
+
+            one:two;
+        rows.forEach(
+            Labels::print);
+    }
+}
