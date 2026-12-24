@@ -1,0 +1,52 @@
+#pragma OPENCL EXTENSION cl_khr_fp16 : enable
+
+#ifndef LOCAL_SIZE
+#define LOCAL_SIZE 64
+#endif
+
+// Address spaces have a short and a long form.
+__constant float4 weights = (float4)(0.25f, .5f, 1.0e-1f, 0x1.8p1f);
+constant half4 halves = (half4)(0.0h, .5h, 1.5e-3H, 0x1.8p-2h);
+
+typedef struct {
+    float3 position;
+    uchar4 colour;
+    size_t index;
+} particle;
+
+inline float squared(const float x) {
+    return x * x;
+}
+
+__kernel __attribute__((reqd_work_group_size(LOCAL_SIZE, 1, 1)))
+void integrate(__global particle *particles,
+               global const float4 *restrict forces,
+               __local ulong8 *scratch,
+               __read_only image2d_t source,
+               write_only image2d_array_t target,
+               const sampler_t sampler,
+               const uint count)
+{
+    const size_t id = get_global_id(0);
+    if (id >= count)
+        return;
+
+    float4 force = vload4(id, (global const float *)forces);
+    force.xyz += convert_float3(particles[id].colour.s012) / 255.0f;
+    particles[id].position = mad(force.xyz, squared(0.5f), particles[id].position);
+    scratch[get_local_id(0)] = (ulong8)(id & 0xFFUL);
+
+    /* Wait for the whole group. */
+    barrier(CLK_LOCAL_MEM_FENCE | CLK_GLOBAL_MEM_FENCE);
+    write_imagef(target, (int4)(id, 0, 0, 0), read_imagef(source, sampler, (int2)(id, 0)));
+}
+
+kernel void produce(write_only pipe int numbers, global atomic_int *total) {
+    private int value = atomic_fetch_add(total, 1);
+    cl_mem_fence_flags flags = CLK_GLOBAL_MEM_FENCE;
+    write_pipe(numbers, &value);
+    memory_scope scope = memory_scope_device;
+    work_group_barrier(flags, scope);
+    settings->local = total.private;
+    printf("%d\n", value);
+}

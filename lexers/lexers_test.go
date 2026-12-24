@@ -174,6 +174,27 @@ func TestJustfileMatch(t *testing.T) {
 	assert.True(t, makefile == lexers.Match("Makefile"))
 }
 
+func TestOpenCLDetection(t *testing.T) {
+	opencl := lexers.Get("opencl")
+	assert.Equal(t, "OpenCL", opencl.Config().Name)
+	for _, filename := range []string{"kernel.cl", "common.clh", "xgemm.opencl"} {
+		assert.True(t, opencl == lexers.Match(filename), "%s", filename)
+	}
+	assert.Equal(t, "Common Lisp", lexers.Match("package.lisp").Config().Name)
+
+	assert.True(t, opencl == lexers.Analyse("__kernel void add(__global float *a) {}\n"))
+	metal := lexers.Analyse("#include <metal_stdlib>\nkernel void add(device float *a [[buffer(0)]]) {}\n")
+	assert.True(t, opencl != metal)
+}
+
+func TestOpenCLLongNumber(t *testing.T) {
+	it, err := lexers.Get("opencl").Tokenise("int a = " + strings.Repeat("7", 20000) + ";\n")
+	assert.NoError(t, err)
+	for token := range it {
+		assert.NotEqual(t, chroma.Error, token.Type)
+	}
+}
+
 func TestAliases(t *testing.T) {
 	t.Run("UseNameIfNoAliases", func(t *testing.T) {
 		expected := lexers.GlobalLexerRegistry.Aliases(false)

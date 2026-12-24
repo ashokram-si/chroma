@@ -2831,6 +2831,32 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 	}},
+	{"embedded/opencl.xml", chroma.Config{
+		Name: "OpenCL",
+		Aliases: []string{
+			"opencl",
+		},
+		Filenames: []string{
+			"*.cl",
+			"*.clh",
+			"*.opencl",
+		},
+		EnsureNL: true,
+		Priority: 1.5,
+		Analyse: &chroma.AnalyseConfig{
+			Regexes: []chroma.RegexConfig{
+				{
+					Pattern: "(?m)^[ \\t]*#pragma OPENCL ",
+					Score:   0.5,
+				},
+				{
+					Pattern: "(?m)^[ \\t]*__kernel[ \\t]",
+					Score:   0.5,
+				},
+			},
+			First: true,
+		},
+	}},
 	{"embedded/openedge_abl.xml", chroma.Config{
 		Name: "OpenEdge ABL",
 		Aliases: []string{
